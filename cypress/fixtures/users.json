@@ -1,0 +1,15 @@
+{
+  "standardUser": {
+    "username": "standard_user",
+    "password": "letmein123"
+  },
+  "wrongPasswordUser": {
+    "username": "standard_user",
+    "password": "wrongpassword"
+  },
+  "checkoutDetails": {
+  "fullName": "Ada Lovelace",
+  "email": "ada.lovelace@example.com",
+  "address": "10 Example Street, Dublin"
+}
+}

@@ -1,0 +1,41 @@
+# Runs your tests on GitHub each time you push. Open the Actions tab to see the result.
+# Do not type the shop or API address in here: they come from the repository variables SHOP_URL and API_URL.
+name: Cypress tests
+on: [push]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Check the SHOP_URL and API_URL variables
+        env:
+          SHOP_URL: ${{ vars.SHOP_URL }}
+          API_URL: ${{ vars.API_URL }}
+        run: |
+          for name in SHOP_URL API_URL; do
+            eval "value=\$$name"
+            if [ -z "$value" ]; then
+              echo "::error::The repository variable $name is not set. Settings > Secrets and variables > Actions > Variables > New repository variable."
+              exit 1
+            fi
+          done
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      # TC3 fails on purpose, so this step may fail without turning the run red.
+      # The report, screenshots and videos below show which tests passed and failed.
+      - name: Run the tests
+        continue-on-error: true
+        run: npx cypress run --config baseUrl=${{ vars.SHOP_URL }} --expose apiUrl=${{ vars.API_URL }}
+      - name: Keep the report, screenshots and videos
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: cypress-evidence
+          path: |
+            cypress/reports
+            cypress/screenshots
+            cypress/videos
+          if-no-files-found: ignore

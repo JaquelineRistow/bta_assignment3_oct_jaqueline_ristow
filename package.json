@@ -1,0 +1,12 @@
+{
+  "name": "bta-fresh-market-cypress",
+  "private": true,
+  "scripts": {
+    "test": "cypress run",
+    "cy:open": "cypress open"
+  },
+  "devDependencies": {
+    "cypress": "^16.1.0",
+    "cypress-mochawesome-reporter": "^5.0.0"
+  }
+}

@@ -1,0 +1,14 @@
+# installed packages
+node_modules/
+
+# evidence from a test run (put the screenshot you hand in under evidence/)
+cypress/videos/
+cypress/screenshots/
+cypress/reports/
+cypress/downloads/
+
+# editors and the operating system
+.idea/
+*.iml
+.vscode/
+.DS_Store

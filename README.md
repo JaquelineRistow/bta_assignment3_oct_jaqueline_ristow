@@ -55,7 +55,7 @@ TC3 is expected to fail, so the run does not turn red because of it: open the ru
 
 On your own computer, `npx cypress run` writes the same report to `cypress/reports/index.html`.
 
-Before the first run, set two repository variables: Settings → Secrets and variables → Actions → **Variables** → New repository variable.
+The GitHub Actions workflow uses two repository variables configured in Settings → Secrets and variables → Actions → **Variables** → New repository variable.
 
 **`SHOP_URL`** is the address of the online student site and **`API_URL`** is the address of its API (the `baseUrl` you used in Postman in Module 1), both with no slash at the end.
 

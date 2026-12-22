@@ -1,62 +1,74 @@
-Student name: Jaqueline Ristow
-Assignment: Assignment 3 Cypress
+**Author:** Jaqueline Ristow
 
-# Assignment 3
+# BTA Fresh Market – UI Test Automation with Cypress
 
-Four automated tests of BTA Fresh Market, written with Cypress: page objects, a `users` fixture, `beforeEach` hooks, a custom command (`cy.loginByApi`) and a Mochawesome report. GitHub Actions runs them on every push.
+This project focuses on UI test automation for the BTA Fresh Market application using Cypress and JavaScript. It includes four automated test cases, follows the Page Object Model (POM) design pattern, uses fixtures and custom commands for reusable test data and actions, and integrates GitHub Actions for continuous test execution.
 
-## Set up
+## Prerequisites
 
-Node.js version: 22.23.5
+- Node.js 22.23.5
+- npm 10.9.9
+
+## Running the Tests
 
 Install the project dependencies:
 
 ```bash
 npm ci
 ```
-## How to run
 
-Run all Cypress tests in headless mode:
+Run the automated test suite in headless mode (without opening the browser window):
 
 ```bash
 npx cypress run
 ```
-## Tests
 
-- TC1 - Successful Login    AC-01.1
-- TC2 - Invalid Login       AC-01.5
-- TC3 - Add Mango to Cart   AC-05.1, AC-06.1
-- TC4 - Successful Checkout AC-07.4, AC-07.5
+## Automated Test Cases
 
-## Why TC3 fails
+| Test Case | Test Description | Acceptance Criteria |
+| --------- | ---------------- | ------------------- |
+| TC1 | Successful Login | AC-01.1 |
+| TC2 | Invalid Login | AC-01.5 |
+| TC3 | Add Mango to Cart | AC-05.1, AC-06.1 |
+| TC4 | Successful Checkout | AC-07.4, AC-07.5 |
 
-TC3 - The test fails because the actual price does not match the expected price. The actual price of Mango is $2.99, but TC3 expects $9.99.
+**TC3 – Price Mismatch:** The test identifies a discrepancy between the expected Mango price ($9.99) and the actual application price ($2.99). This result is documented in the test evidence.
 
-## What is in this repository
+## Project Structure
 
-| File | What it is |
-|---|---|
-| `README.md` | Project documentation and instructions. |
-| `package.json` | Cypress and the Mochawesome reporter dependencies. |
+| Directory / File | Description |
+| --------------------------------- | ------------------------------------------------------------- |
+| `package.json` | Project configuration file, including Cypress and Mochawesome dependencies. |
 | `cypress.config.js` | Cypress configuration, including base URL, videos, screenshots and reporting. |
-| `cypress/pages/` | Page objects: `LoginPage`, `CatalogPage` and `CartPage`. |
-| `cypress/e2e/` | Automated tests TC1 to TC4. |
-| `cypress/fixtures/` | Test data stored in the `users` fixture. |
-| `cypress/support/e2e.js` | Custom command `cy.loginByApi`. |
-| `evidence/` | Screenshot and video of the failed TC3 test. |
-| `.github/` | GitHub Actions workflows for automated test execution. |
-| `.gitignore` | Excludes files and folders such as `node_modules`, videos and reports. |
+| `cypress/pages/` | Page Object classes: `LoginPage`, `CatalogPage` and `CartPage`. |
+| `cypress/e2e/` | Automated test cases covering TC1 to TC4. |
+| `cypress/fixtures/` | Test data stored in the `users.json` fixture. |
+| `cypress/support/e2e.js` | Custom command `cy.loginByApi` for API-based login. |
+| `evidence/` | Screenshot and video evidence of the failed TC3 test. |
+| `.github/` | GitHub Actions workflow for automated test execution. |
+| `.gitignore` | Excludes generated files and folders, including `node_modules`, videos and reports. |
 
-## How the check works
+## Tools & Technologies
 
-Every push starts a run in the **Actions** tab. It runs `npx cypress run` against the shop and keeps the Mochawesome report, the screenshots and the videos.
+- JavaScript
+- Node.js 22.23.5
+- Cypress
+- npm
+- Mochawesome Reporter
+- GitHub Actions
+- Page Object Model (POM)
+- JSON Fixtures
+- UI Test Automation
+- API-based Login
 
-TC3 is expected to fail, so the run does not turn red because of it: open the run, download **cypress-evidence** at the bottom of its page, unzip it and open `cypress/reports/index.html` to see which tests passed and failed.
+## Continuous Integration (CI)
 
-On your own computer, `npx cypress run` writes the same report to `cypress/reports/index.html`.
+The GitHub Actions workflow automatically executes the Cypress test suite whenever changes are pushed to the repository.
 
-The GitHub Actions workflow uses two repository variables configured in Settings → Secrets and variables → Actions → **Variables** → New repository variable.
+The workflow uses the `SHOP_URL` and `API_URL` repository variables to access the BTA Fresh Market application and its API.
 
-**`SHOP_URL`** is the address of the online student site and **`API_URL`** is the address of its API (the `baseUrl` you used in Postman in Module 1), both with no slash at the end.
+The workflow runs the tests in headless mode and generates a Mochawesome report, screenshots and videos as test execution evidence.
 
-Name this repository `bta_assignment3_oct_` followed by your name in lower case with underscores, and add `AndreAcademy` as a collaborator.
+The `cypress-evidence` artifact can be downloaded from the corresponding GitHub Actions run.
+
+When running the tests locally, Cypress generates the test report in the `cypress/reports/` folder.
